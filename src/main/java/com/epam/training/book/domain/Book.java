@@ -1,9 +1,7 @@
 package com.epam.training.book.domain;
 
-import com.epam.training.book.Text;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Book {
     private final String title;
