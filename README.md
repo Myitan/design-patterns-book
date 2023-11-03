@@ -29,6 +29,9 @@ It defines the following operations:
 - `int getNumberOfWords()`: calculates the number of words in the Bible
 - `List<Verse> getVersesContainingWord(String word)`:  searches for Verses that contain the given word.
 
+![](https://raw.githubusercontent.com/epam-mep-java/exercise-specification-images/main/design-patterns-book/model.png)6
+
+
 # Examples
 
 ### getNumberOfWords
