@@ -11,11 +11,11 @@ public class Application {
         AllBooks allBooks = TestDataCreator.createAllBooks();
 
         // word count
-        int numberOfWords = 0; // = allBooks.getNumberOfWords();
+        int numberOfWords = allBooks.getNumberOfWords();
         System.out.println("Number of all words: " + numberOfWords);
 
         // contain word
-        List<Verse> verses = new ArrayList<>(); // = allBooks.getVersesContainingWord("God");
+        List<Verse> verses = allBooks.getVersesContainingWord("God");
         System.out.println("Verses containing the word 'God':");
         for (Verse v : verses) {
             System.out.println(v.format());

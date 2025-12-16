@@ -1,9 +1,11 @@
 package com.epam.training.book.domain;
 
+import com.epam.training.book.Text;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class AllBooks {
+public class AllBooks implements Text {
     private final List<Book> books = new ArrayList<>();
 
     public void addBook(Book book) {
@@ -11,10 +13,18 @@ public class AllBooks {
     }
 
     public int getNumberOfWords() {
-        return 0;
+            int total = 0;
+            for (Book book : books){
+                total += book.getNumberOfWords();
+            }
+            return total;
     }
 
     public List<Verse> getVersesContainingWord(String searchWord) {
-        return new ArrayList<>();
+        List<Verse> result = new ArrayList<>();
+        for (Book book: books){
+            result.addAll(book.getVersesContainingWord(searchWord));
+        }
+        return result;
     }
 }
