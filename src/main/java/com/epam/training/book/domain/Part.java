@@ -39,8 +39,10 @@ public class Part implements Text {
     @Override
     public List<Verse> getVersesContainingWord(String word) {
         List<Verse> result = new ArrayList<>();
-        for (Verse verse : verses){
-            result.addAll(verse.getVersesContainingWord(word));
+        for (Verse verse : verses) {
+            if (verse.containsWord(word)) {
+                result.add(verse);
+            }
         }
         return result;
     }

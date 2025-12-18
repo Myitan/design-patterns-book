@@ -36,7 +36,10 @@ public class Book implements Text {
     public List<Verse> getVersesContainingWord(String word) {
         List<Verse> result = new ArrayList<>();
         for (Part part: parts){
-            result.addAll(part.getVersesContainingWord(word));
+            List<Verse> partVerses = part.getVersesContainingWord(word);
+            if (!partVerses.isEmpty()) {
+                result.addAll(partVerses);
+            }
         }
         return result;
     }

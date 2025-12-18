@@ -23,7 +23,10 @@ public class AllBooks implements Text {
     public List<Verse> getVersesContainingWord(String searchWord) {
         List<Verse> result = new ArrayList<>();
         for (Book book: books){
-            result.addAll(book.getVersesContainingWord(searchWord));
+            List<Verse> bookVerses = book.getVersesContainingWord(searchWord);
+            if (!bookVerses.isEmpty()) {
+                result.addAll(bookVerses);
+            }
         }
         return result;
     }

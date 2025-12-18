@@ -27,6 +27,25 @@ public class Verse implements Text {
         this.parent = parent;
     }
 
+    protected boolean containsWord(String targetWord) {
+        if (content == null || targetWord == null || targetWord.isEmpty()) {
+            return false;
+        }
+
+        String clean = content.toLowerCase().replaceAll("[^a-z0-9\\s]", " ").trim();
+        if (clean.isEmpty()) {
+            return false;
+        }
+
+        String[] words = clean.split("\\s+");
+        for (String word : words) {
+            if (!word.isEmpty() && word.equals(targetWord.toLowerCase())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String format() {
         Book book = parent.getParent();
         String bookName = book.getTitle();
@@ -37,10 +56,19 @@ public class Verse implements Text {
 
     @Override
     public int getNumberOfWords() {
-        String[] words = cleanWords();
+        if (content == null || content.trim().isEmpty()) {
+            return 0;
+        }
+
+        String clean = content.replaceAll("[^\\w\\s]", " ").trim();
+        if (clean.isEmpty()) {
+            return 0;
+        }
+
+        String[] words = clean.split("\\s+");
         int count = 0;
-        for (String word : words){
-            if (!word.trim().isEmpty()){
+        for (String word : words) {
+            if (!word.trim().isEmpty()) {
                 count++;
             }
         }
@@ -49,15 +77,12 @@ public class Verse implements Text {
 
     @Override
     public List<Verse> getVersesContainingWord(String word) {
-        List<Verse> result = new ArrayList<>();
-        String[] words = cleanWords();
-        for (String x : words){
-            if (x.equals(word)){
-                result.add(this);
-                break;
-            }
+        if (containsWord(word)) {
+            List<Verse> result = new ArrayList<>(1);
+            result.add(this);
+            return result;
         }
-        return result;
+        return new ArrayList<>();
     }
 
     private String[] cleanWords(){
